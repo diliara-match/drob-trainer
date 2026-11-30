@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр — Умножение и деление дробей</title>
+<style>
+:root {
+    --blue: #2864a5;
+    --blue-dark: #194b82;
+    --orange: #f29b38;
+    --green: #238653;
+    --red: #d94b4b;
+    --bg: #f1f5fa;
+    --card: #ffffff;
+    --text: #26364a;
+    --muted: #718096;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; background: var(--bg); color: var(--text); font-family: Arial, sans-serif; font-size: 18px; }
+.container { max-width: 850px; margin: 0 auto; }
+.header { text-align: center; margin-bottom: 22px; }
+.header h1 { color: var(--blue-dark); font-size: 29px; margin-bottom: 8px; }
+.header p { color: var(--muted); margin-top: 0; }
+.card { background: var(--card); border-radius: 18px; padding: 25px; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(30, 60, 90, 0.07); }
+h2 { font-size: 21px; color: var(--blue-dark); margin-top: 0; }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.level { border: 2px solid #dce5ef; border-radius: 12px; padding: 13px 8px; background: white; cursor: pointer; font-size: 17px; font-weight: bold; color: var(--text); }
+.level.active { border-color: var(--blue); background: #eaf3ff; color: var(--blue-dark); }
+.level small { display: block; font-weight: normal; font-size: 12px; margin-top: 5px; }
+.problem-area { text-align: center; padding: 25px 10px; }
+.problem-label { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+.problem { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; font-size: 37px; font-weight: bold; }
+.fraction { display: inline-flex; flex-direction: column; vertical-align: middle; align-items: center; justify-content: center; line-height: 1.15; min-width: 38px; text-align: center; font-size: 0.85em; margin: 0 3px; }
+.fraction .num { border-bottom: 2px solid currentColor; padding: 0 7px 4px; min-width: 100%; }
+.fraction .den { padding: 4px 7px 0; }
+.operator { color: var(--orange); font-size: 40px; }
+.answer-area { text-align: center; }
+.answer-area label { display: block; margin-bottom: 12px; font-weight: bold; }
+.answer-input { width: 220px; max-width: 100%; padding: 15px; border: 2px solid #ccd8e5; border-radius: 10px; text-align: center; font-size: 25px; outline: none; }
+.answer-input:focus { border-color: var(--blue); }
+.hint { color: var(--muted); font-size: 14px; margin-top: 9px; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+button { border: none; border-radius: 10px; padding: 14px 20px; font-size: 17px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+button:hover { filter: brightness(0.94); transform: translateY(-1px); }
+button:active { transform: scale(0.98); }
+.btn-check { background: var(--green); color: white; }
+.btn-next { background: var(--blue); color: white; }
+.btn-solution { background: #edf2f8; color: var(--blue-dark); }
+.btn-reset { background: #fff0ef; color: var(--red); }
+.feedback { min-height: 30px; margin-top: 18px; font-size: 20px; font-weight: bold; }
+.feedback.correct { color: var(--green); }
+.feedback.incorrect { color: var(--red); }
+.solution { display: none; background: #f4f8fd; border-left: 4px solid var(--blue); border-radius: 8px; padding: 18px; margin-top: 20px; line-height: 1.8; font-size: 17px; }
+.solution h3 { color: var(--blue-dark); margin-top: 0; }
+.solution-step { margin: 12px 0; }
+.math-line { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 10px 0; font-size: 23px; font-weight: bold; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+.stat { background: #f3f6fa; padding: 17px 5px; border-radius: 12px; }
+.stat strong { display: block; font-size: 29px; margin-bottom: 5px; }
+.stat span { font-size: 14px; color: var(--muted); }
+.stat.correct strong { color: var(--green); }
+.stat.wrong strong { color: var(--red); }
+.stat.skipped strong { color: var(--orange); }
+.stat.percent strong { color: var(--blue); }
+.progress-bg { height: 12px; background: #e2eaf2; border-radius: 20px; overflow: hidden; margin-top: 15px; }
+.progress-bar { height: 100%; width: 0%; background: var(--green); transition: width 0.3s; }
+.footer { text-align: center; color: var(--muted); font-size: 13px; margin: 20px 0; }
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .card { padding: 17px; }
+    .header h1 { font-size: 23px; }
+    .problem { font-size: 30px; gap: 8px; }
+    .operator { font-size: 32px; }
+    .levels { gap: 5px; }
+    .level { font-size: 14px; padding: 12px 4px; }
+    .level small { font-size: 10px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    button { width: 100%; padding: 15px; }
+    .buttons { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>МАТЕМАТИЧЕСКИЙ КЛУБ «АЛГОРИТМ»</h1>
+        <h2>Умножение и деление обыкновенных дробей</h2>
+        <p>Интерактивный тренажёр для 5–6 классов</p>
+    </header>
+
+    <section class="card">
+        <h2>1. Выбери уровень сложности</h2>
+        <div class="levels">
+            <button class="level active" data-level="easy">Лёгкий<small>Простые числа</small></button>
+            <button class="level" data-level="medium">Средний<small>Сокращение</small></button>
+            <button class="level" data-level="hard">Сложный<small>Смешанные числа</small></button>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="problem-area">
+            <div class="problem-label">Реши пример:</div>
+            <div class="problem" id="problem"></div>
+        </div>
+        <div class="answer-area">
+            <label for="answer">Введи свой ответ:</label>
+            <input type="text" id="answer" class="answer-input" placeholder="Например: 3/4" autocomplete="off">
+            <div class="hint">Формат ответа: 3/4, 2 1/3 или 2</div>
+            <div class="buttons">
+                <button class="btn-check" id="checkBtn">Проверить</button>
+                <button class="btn-next" id="nextBtn">Следующий пример →</button>
+                <button class="btn-solution" id="solutionBtn">Показать решение</button>
+            </div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="solution" id="solution"></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>2. Твоя статистика</h2>
+        <div class="stats">
+            <div class="stat correct"><strong id="correct">0</strong><span>Правильно</span></div>
+            <div class="stat wrong"><strong id="wrong">0</strong><span>Неправильно</span></div>
+            <div class="stat skipped"><strong id="skipped">0</strong><span>Пропущено</span></div>
+            <div class="stat percent"><strong id="percent">0%</strong><span>Успешность</span></div>
+        </div>
+        <div class="progress-bg"><div class="progress-bar" id="progress"></div></div>
+        <div class="buttons"><button class="btn-reset" id="resetBtn">Сбросить статистику</button></div>
+    </section>
+    <div class="footer">АЛГОРИТМ — учимся математике шаг за шагом!</div>
+</div>
+
+<script>
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b !== 0) { let t = b; b = a % b; a = t; } return a; }
+function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+function simplify(n, d) { if (d < 0) { n = -n; d = -d; } let g = gcd(n, d); return { n: n / g, d: d / g }; }
+function randomInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function fractionHTML(n, d) { return `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+function formatFraction(n, d) {
+    let f = simplify(n, d); let sign = f.n < 0 ? "-" : ""; let a = Math.abs(f.n);
+    if (a === 0) return "0"; if (a % f.d === 0) return sign + (a / f.d);
+    let whole = Math.floor(a / f.d); let rest = a % f.d;
+    if (whole > 0) return sign + whole + " " + rest + "/" + f.d; return sign + a + "/" + f.d;
+}
+function fractionResultHTML(n, d) {
+    let f = simplify(n, d); let sign = f.n < 0 ? "-" : ""; let a = Math.abs(f.n);
+    if (a === 0) return "0"; let whole = Math.floor(a / f.d); let rest = a % f.d;
+    if (whole > 0 && rest === 0) return sign + whole;
+    if (whole > 0) return sign + whole + " " + fractionHTML(rest, f.d); return sign + fractionHTML(a, f.d);
+}
+
+let level = "easy"; let current = null; let previousKey = "";
+let correct = 0; let wrong = 0; let skipped = 0; let answered = false; let wrongCounted = false;
+
+function generateProblem() {
+    let a, b, c, d, op, resultN, resultD, key, attempts = 0;
+    do {
+        attempts++;
+        let den1, den2;
+        if (level === "easy") {
+            den1 = randomInt(2, 6); den2 = randomInt(2, 6);
+        } else if (level === "medium") {
+            den1 = randomInt(4, 9); den2 = randomInt(4, 9);
+        } else {
+            den1 = randomInt(3, 9); den2 = randomInt(3, 9);
+        }
+        if (level === "hard") {
+            a = randomInt(den1, den1 * 2 - 1); b = randomInt(1, den2 - 1);
+        } else {
+            a = randomInt(1, den1 - 1); b = randomInt(1, den2 - 1);
+        }
+        if (a === 0 || b === 0) continue;
+        op = Math.random() < 0.5 ? "×" : "÷";
+        if (op === "×") {
+            resultN = a * b; resultD = den1 * den2;
+        } else {
+            if (b === 0) continue;
+            resultN = a * den2; resultD = den1 * b;
+        }
+        let result = simplify(resultN, resultD);
+        resultN = result.n; resultD = result.d;
+        key = `${a}/${den1}${op}${b}/${den2}`;
+        if (key === previousKey) continue;
+        break;
+    } while (attempts < 500);
+    previousKey = key;
+    return { a, b, c: den1, d: den2, op, resultN, resultD, key };
+}
+
+function showProblem() {
+    current = generateProblem();
+    answered = false; wrongCounted = false;
+    document.getElementById("problem").innerHTML = `
+        ${fractionHTML(current.a, current.c)}
+        <span class="operator">${current.op}</span>
+        ${fractionHTML(current.b, current.d)}
+        <span>=</span><span>?</span>
+    `;
+    document.getElementById("answer").value = "";
+    document.getElementById("feedback").textContent = ""; document.getElementById("feedback").className = "feedback";
+    document.getElementById("solution").style.display = "none"; document.getElementById("solution").innerHTML = "";
+    document.getElementById("answer").focus();
+}
+
+function parseAnswer(value) {
+    value = value.trim().replace(",", "."); if (!value) return null;
+    let mixed = value.match(/^(-?)(\d+)\s+(\d+)\/(\d+)$/);
+    if (mixed) {
+        let sign = mixed[1] === "-" ? -1 : 1; let whole = Number(mixed[2]); let num = Number(mixed[3]); let den = Number(mixed[4]);
+        if (den === 0 || num >= den) return null;
+        return simplify(sign * (whole * den + num), den);
+    }
+    let fraction = value.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+    if (fraction) { let n = Number(fraction[1]); let d = Number(fraction[2]); if (d === 0) return null; return simplify(n, d); }
+    let integer = value.match(/^-?\d+$/); if (integer) return { n: Number(value), d: 1 }; return null;
+}
+
+function checkAnswer() {
+    if (answered) return;
+    let user = parseAnswer(document.getElementById("answer").value);
+    let feedback = document.getElementById("feedback");
+    if (!user) { feedback.textContent = "Введи ответ в формате 3/4 или 2 1/3"; feedback.className = "feedback incorrect"; return; }
+    let right = simplify(current.resultN, current.resultD);
+    if (user.n === right.n && user.d === right.d) {
+        correct++; answered = true; feedback.textContent = "✓ Верно! Отличная работа!"; feedback.className = "feedback correct"; updateStats();
+    } else {
+        if (!wrongCounted) { wrong++; wrongCounted = true; updateStats(); }
+        feedback.textContent = "Неверно, попробуй ещё!"; feedback.className = "feedback incorrect";
+    }
+}
+
+function showSolution() {
+    let a = current.a; let b = current.b; let c = current.c; let d = current.d; let op = current.op;
+    let resultN, resultD; let step3 = "";
+    if (op === "×") {
+        resultN = a * b; resultD = c * d;
+        step3 = `
+            <p>Умножаем числитель на числитель, знаменатель на знаменатель:</p>
+            <div class="math-line">${fractionHTML(a, c)} <span>×</span> ${fractionHTML(b, d)} = ${fractionHTML(a + " × " + b, c + " × " + d)} = ${fractionHTML(resultN, resultD)}</div>
+        `;
+    } else {
+        if (b === 0) { document.getElementById("solution").innerHTML = "<h3>Ошибка в примере</h3>"; return; }
+        resultN = a * d; resultD = c * b;
+        step3 = `
+            <p>При делении умножаем первую дробь на перевернутую вторую:</p>
+            <div class="math-line">${fractionHTML(a, c)} <span>÷</span> ${fractionHTML(b, d)} = ${fractionHTML(a, c)} <span>×</span> ${fractionHTML(d, b)} = ${fractionHTML(a + " × " + d, c + " × " + b)} = ${fractionHTML(resultN, resultD)}</div>
+        `;
+    }
+    let rawResult = simplify(resultN, resultD);
+    let g = gcd(resultN, resultD);
+    let solution = document.getElementById("solution");
+    solution.innerHTML = `
+        <h3>Разбор решения</h3>
+        <div class="solution-step"><strong>Шаг 1. Записываем пример.</strong><div class="math-line">${fractionHTML(a, c)} <span>${op}</span> ${fractionHTML(b, d)}</div></div>
+        <div class="solution-step"><strong>Шаг 2. Выполняем действие.</strong>${step3}</div>
+        <div class="solution-step"><strong>Шаг 3. Сократим дробь.</strong>
+            <p>НОД(${Math.abs(resultN)}; ${resultD}) = ${g}.</p>
+            <div class="math-line">${fractionHTML(resultN, resultD)} = ${fractionHTML(resultN + " : " + g, resultD + " : " + g)} = ${fractionHTML(rawResult.n, rawResult.d)}</div>
+        </div>
+        <div class="solution-step"><strong>Шаг 4. Выделим целую часть, если она есть.</strong><div class="math-line">${fractionResultHTML(rawResult.n, rawResult.d)}</div></div>
+        <div class="solution-step"><strong>Ответ:</strong> <span style="color:var(--green);font-size:23px;font-weight:bold;">${formatFraction(rawResult.n, rawResult.d)}</span></div>
+    `;
+    solution.style.display = "block";
+}
+
+function updateStats() {
+    let total = correct + wrong + skipped;
+    let percent = total > 0 ? Math.round(correct / total * 100) : 0;
+    document.getElementById("correct").textContent = correct;
+    document.getElementById("wrong").textContent = wrong;
+    document.getElementById("skipped").textContent = skipped;
+    document.getElementById("percent").textContent = percent + "%";
+    document.getElementById("progress").style.width = percent + "%";
+}
+
+function nextProblem() { if (!answered) { skipped++; updateStats(); } showProblem(); }
+function resetStats() { correct = 0; wrong = 0; skipped = 0; updateStats(); }
+
+document.querySelectorAll(".level").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".level").forEach(item => item.classList.remove("active"));
+        this.classList.add("active"); level = this.dataset.level; previousKey = ""; showProblem();
+    });
+});
+
+document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+document.getElementById("nextBtn").addEventListener("click", nextProblem);
+document.getElementById("solutionBtn").addEventListener("click", showSolution);
+document.getElementById("resetBtn").addEventListener("click", resetStats);
+document.getElementById("answer").addEventListener("keydown", function(event) { if (event.key === "Enter") checkAnswer(); });
+
+updateStats();
+showProblem();
+</script>
+</body>
+</html>
