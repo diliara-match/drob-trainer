@@ -3,1189 +3,395 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр — Сложение и вычитание смешанных чисел</title>
-
+<title>АЛГО — Смешанные числа</title>
 <style>
-:root {
-    --blue: #2864a5;
-    --blue-dark: #194b82;
-    --orange: #f29b38;
-    --green: #238653;
-    --red: #d94b4b;
-    --bg: #f1f5fa;
-    --card: #ffffff;
-    --text: #26364a;
-    --muted: #718096;
+*{box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#eef3f9;
+ margin:0;padding:20px;
+ color:#24344d;
 }
-
-* {
-    box-sizing: border-box;
+.container{
+ max-width:850px;margin:auto;background:white;
+ border-radius:20px;padding:25px;
+ box-shadow:0 5px 25px rgba(0,0,0,.08);
 }
-
-body {
-    margin: 0;
-    padding: 20px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    font-size: 18px;
+h1{text-align:center;color:#2457a7}
+.subtitle{text-align:center;color:#64748b}
+.problem{
+ background:#eaf2ff;padding:25px;
+ border-radius:16px;text-align:center;
+ margin:20px 0;
 }
-
-.container {
-    max-width: 850px;
-    margin: 0 auto;
+.task{font-size:38px;font-weight:bold}
+.fraction{
+ display:inline-flex;vertical-align:middle;
+ flex-direction:column;align-items:center;
+ line-height:1.15;margin:0 4px;
 }
-
-.header {
-    text-align: center;
-    margin-bottom: 22px;
+.fraction .num{
+ border-bottom:2px solid currentColor;
+ padding:0 5px 3px;
 }
-
-.header h1 {
-    color: var(--blue-dark);
-    font-size: 29px;
-    margin-bottom: 8px;
+.fraction .den{padding:3px 5px 0}
+.mixed{
+ display:inline-flex;align-items:center;
+ gap:3px;vertical-align:middle;
 }
-
-.header p {
-    color: var(--muted);
-    margin-top: 0;
+button{
+ border:0;border-radius:10px;padding:12px 18px;
+ background:#2862b5;color:white;
+ cursor:pointer;font-size:16px;margin:5px;
 }
-
-.card {
-    background: var(--card);
-    border-radius: 18px;
-    padding: 25px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 16px rgba(30, 60, 90, 0.07);
+button:hover{background:#194b91}
+button.secondary{background:#64748b}
+button.green{background:#16875b}
+input{
+ width:65px;padding:10px;border:2px solid #ccd5e2;
+ border-radius:8px;font-size:20px;text-align:center;
 }
-
-h2 {
-    font-size: 21px;
-    color: var(--blue-dark);
-    margin-top: 0;
+.answerArea{text-align:center;margin:20px 0}
+.answerArea label{margin:0 5px}
+.solution{
+ background:#f5f8fc;border-radius:15px;
+ padding:20px;margin-top:20px;
+ line-height:2;font-size:18px;
 }
-
-.levels {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+.solution h3{margin-top:0;color:#2457a7}
+.step{
+ padding:10px;margin:8px 0;
+ border-left:4px solid #2862b5;
+ background:white;border-radius:8px;
 }
-
-.level {
-    border: 2px solid #dce5ef;
-    border-radius: 12px;
-    padding: 13px 8px;
-    background: white;
-    cursor: pointer;
-    font-size: 17px;
-    font-weight: bold;
-    color: var(--text);
+.result{
+ text-align:center;font-size:20px;font-weight:bold;
+ padding:15px;
 }
-
-.level.active {
-    border-color: var(--blue);
-    background: #eaf3ff;
-    color: var(--blue-dark);
-}
-
-.level small {
-    display: block;
-    font-weight: normal;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.problem-area {
-    text-align: center;
-    padding: 25px 10px;
-}
-
-.problem-label {
-    color: var(--muted);
-    font-size: 16px;
-    margin-bottom: 22px;
-}
-
-.problem {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    font-size: 37px;
-    font-weight: bold;
-}
-
-.fraction {
-    display: inline-flex;
-    flex-direction: column;
-    vertical-align: middle;
-    align-items: center;
-    justify-content: center;
-    line-height: 1.15;
-    min-width: 38px;
-    text-align: center;
-    font-size: 0.85em;
-    margin: 0 3px;
-}
-
-.fraction .num {
-    border-bottom: 2px solid currentColor;
-    padding: 0 7px 4px;
-    min-width: 100%;
-}
-
-.fraction .den {
-    padding: 4px 7px 0;
-}
-
-.mixed {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-}
-
-.whole {
-    font-size: 1em;
-}
-
-.operator {
-    color: var(--orange);
-    font-size: 40px;
-}
-
-.answer-area {
-    text-align: center;
-}
-
-.answer-area label {
-    display: block;
-    margin-bottom: 12px;
-    font-weight: bold;
-}
-
-.answer-input {
-    width: 260px;
-    max-width: 100%;
-    padding: 15px;
-    border: 2px solid #ccd8e5;
-    border-radius: 10px;
-    text-align: center;
-    font-size: 25px;
-    outline: none;
-}
-
-.answer-input:focus {
-    border-color: var(--blue);
-}
-
-.hint {
-    color: var(--muted);
-    font-size: 14px;
-    margin-top: 9px;
-}
-
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-button {
-    border: none;
-    border-radius: 10px;
-    padding: 14px 20px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-button:hover {
-    filter: brightness(0.94);
-    transform: translateY(-1px);
-}
-
-button:active {
-    transform: scale(0.98);
-}
-
-.btn-check {
-    background: var(--green);
-    color: white;
-}
-
-.btn-next {
-    background: var(--blue);
-    color: white;
-}
-
-.btn-solution {
-    background: #edf2f8;
-    color: var(--blue-dark);
-}
-
-.btn-reset {
-    background: #fff0ef;
-    color: var(--red);
-}
-
-.feedback {
-    min-height: 30px;
-    margin-top: 18px;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.feedback.correct {
-    color: var(--green);
-}
-
-.feedback.incorrect {
-    color: var(--red);
-}
-
-.solution {
-    display: none;
-    background: #f4f8fd;
-    border-left: 4px solid var(--blue);
-    border-radius: 8px;
-    padding: 18px;
-    margin-top: 20px;
-    line-height: 1.8;
-    font-size: 17px;
-}
-
-.solution h3 {
-    color: var(--blue-dark);
-    margin-top: 0;
-}
-
-.solution-step {
-    margin: 12px 0;
-}
-
-.math-line {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 10px 0;
-    font-size: 23px;
-    font-weight: bold;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    text-align: center;
-}
-
-.stat {
-    background: #f3f6fa;
-    padding: 17px 5px;
-    border-radius: 12px;
-}
-
-.stat strong {
-    display: block;
-    font-size: 29px;
-    margin-bottom: 5px;
-}
-
-.stat span {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-.stat.correct strong {
-    color: var(--green);
-}
-
-.stat.wrong strong {
-    color: var(--red);
-}
-
-.stat.skipped strong {
-    color: var(--orange);
-}
-
-.stat.percent strong {
-    color: var(--blue);
-}
-
-.progress-bg {
-    height: 12px;
-    background: #e2eaf2;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 15px;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--green);
-    transition: width 0.3s;
-}
-
-.footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    margin: 20px 0;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    .card {
-        padding: 17px;
-    }
-
-    .header h1 {
-        font-size: 23px;
-    }
-
-    .problem {
-        font-size: 30px;
-        gap: 8px;
-    }
-
-    .operator {
-        font-size: 32px;
-    }
-
-    .levels {
-        gap: 5px;
-    }
-
-    .level {
-        font-size: 14px;
-        padding: 12px 4px;
-    }
-
-    .level small {
-        font-size: 10px;
-    }
-
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    button {
-        width: 100%;
-        padding: 15px;
-    }
-
-    .buttons {
-        flex-direction: column;
-    }
+.stats{text-align:center;color:#64748b;margin:15px}
+.hidden{display:none}
+@media(max-width:600px){
+ .container{padding:15px}
+ .task{font-size:29px}
+ .solution{font-size:16px}
 }
 </style>
 </head>
-
 <body>
 
 <div class="container">
+<h1>🤖 АЛГО</h1>
+<div class="subtitle">Сложение и вычитание смешанных чисел</div>
 
-    <header class="header">
-        <h1>МАТЕМАТИЧЕСКИЙ КЛУБ «АЛГОРИТМ»</h1>
-        <h2>Сложение и вычитание смешанных чисел</h2>
-        <p>Интерактивный тренажёр для 5–6 классов</p>
-    </header>
+<div class="problem">
+ <div id="task" class="task"></div>
+</div>
 
-    <section class="card">
-        <h2>1. Выбери уровень сложности</h2>
+<div class="answerArea">
+ <p><b>Введи ответ:</b></p>
+ <label>Целая часть
+ <input id="whole" type="number" min="0"></label>
+ <label>Числитель
+ <input id="num" type="number" min="0"></label>
+ <label>Знаменатель
+ <input id="den" type="number" min="1"></label>
+ <br>
+ <button class="green" onclick="checkAnswer()">Проверить</button>
+ <button onclick="showSolution()">Показать решение</button>
+</div>
 
-        <div class="levels">
-            <button class="level active" data-level="easy">
-                Лёгкий
-                <small>Дробные части складываются</small>
-            </button>
+<div id="feedback" class="result"></div>
+<div id="solution" class="solution hidden"></div>
 
-            <button class="level" data-level="medium">
-                Средний
-                <small>Разные знаменатели</small>
-            </button>
+<div class="stats" id="stats"></div>
 
-            <button class="level" data-level="hard">
-                Сложный
-                <small>Занимает вычитание с займами</small>
-            </button>
-        </div>
-    </section>
-
-    <section class="card">
-
-        <div class="problem-area">
-            <div class="problem-label">Реши пример:</div>
-            <div class="problem" id="problem"></div>
-        </div>
-
-        <div class="answer-area">
-            <label for="answer">Введи свой ответ:</label>
-
-            <input
-                type="text"
-                id="answer"
-                class="answer-input"
-                placeholder="Например: 3 1/4"
-                autocomplete="off"
-            >
-
-            <div class="hint">
-                Формат ответа: 3 1/4, 5/6 или 2
-            </div>
-
-            <div class="buttons">
-                <button class="btn-check" id="checkBtn">
-                    Проверить
-                </button>
-
-                <button class="btn-next" id="nextBtn">
-                    Следующий пример →
-                </button>
-
-                <button class="btn-solution" id="solutionBtn">
-                    Показать решение
-                </button>
-            </div>
-
-            <div class="feedback" id="feedback" aria-live="polite"></div>
-
-            <div class="solution" id="solution"></div>
-        </div>
-
-    </section>
-
-    <section class="card">
-        <h2>2. Твоя статистика</h2>
-
-        <div class="stats">
-
-            <div class="stat correct">
-                <strong id="correct">0</strong>
-                <span>Правильно</span>
-            </div>
-
-            <div class="stat wrong">
-                <strong id="wrong">0</strong>
-                <span>Неправильно</span>
-            </div>
-
-            <div class="stat skipped">
-                <strong id="skipped">0</strong>
-                <span>Пропущено</span>
-            </div>
-
-            <div class="stat percent">
-                <strong id="percent">0%</strong>
-                <span>Успешность</span>
-            </div>
-
-        </div>
-
-        <div class="progress-bg">
-            <div class="progress-bar" id="progress"></div>
-        </div>
-
-        <div class="buttons">
-            <button class="btn-reset" id="resetBtn">
-                Сбросить статистику
-            </button>
-        </div>
-    </section>
-
-    <div class="footer">
-        АЛГОРИТМ — учимся математике шаг за шагом!
-    </div>
-
+<div style="text-align:center">
+ <button onclick="newProblem()">Следующий пример</button>
+ <button class="secondary" onclick="resetStats()">Сбросить результаты</button>
+</div>
 </div>
 
 <script>
+let current;
+let correctCount=0;
+let totalCount=0;
 
-// =====================================
-// МАТЕМАТИЧЕСКИЕ ФУНКЦИИ
-// =====================================
-
-function gcd(a, b) {
-    a = Math.abs(a);
-    b = Math.abs(b);
-
-    while (b !== 0) {
-        let t = b;
-        b = a % b;
-        a = t;
-    }
-
-    return a;
+function gcd(a,b){
+ a=Math.abs(a);b=Math.abs(b);
+ while(b){let t=b;b=a%b;a=t;}
+ return a||1;
 }
 
-function lcm(a, b) {
-    return Math.abs(a * b) / gcd(a, b);
+function lcm(a,b){
+ return a*b/gcd(a,b);
 }
 
-function simplify(n, d) {
-
-    if (d < 0) {
-        n = -n;
-        d = -d;
-    }
-
-    let g = gcd(n, d);
-
-    return {
-        n: n / g,
-        d: d / g
-    };
+function simplify(n,d){
+ if(n===0)return {n:0,d:1};
+ let g=gcd(n,d);
+ return {n:n/g,d:d/g};
 }
 
-function randomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+function fractionHTML(n,d){
+ return `<span class="fraction">
+ <span class="num">${n}</span>
+ <span class="den">${d}</span>
+ </span>`;
 }
 
-function fractionHTML(n, d) {
-    return `
-        <span class="fraction">
-            <span class="num">${n}</span>
-            <span class="den">${d}</span>
-        </span>
-    `;
+function mixedHTML(w,n,d){
+ if(n===0)return `${w}`;
+ if(w===0)return fractionHTML(n,d);
+ return `<span class="mixed">${w}${fractionHTML(n,d)}</span>`;
 }
 
-function mixedHTML(whole, n, d) {
-
-    if (n === 0) {
-        return `<span class="whole">${whole}</span>`;
-    }
-
-    if (whole === 0) {
-        return fractionHTML(n, d);
-    }
-
-    return `
-        <span class="mixed">
-            <span class="whole">${whole}</span>
-            ${fractionHTML(n, d)}
-        </span>
-    `;
+function randomInt(min,max){
+ return Math.floor(Math.random()*(max-min+1))+min;
 }
 
-function formatFraction(n, d) {
-
-    let f = simplify(n, d);
-
-    let sign = f.n < 0 ? "-" : "";
-    let a = Math.abs(f.n);
-
-    if (a === 0) return "0";
-
-    if (a % f.d === 0) {
-        return sign + (a / f.d);
-    }
-
-    let whole = Math.floor(a / f.d);
-    let rest = a % f.d;
-
-    if (whole > 0) {
-        return sign + whole + " " + rest + "/" + f.d;
-    }
-
-    return sign + a + "/" + f.d;
+function generateNumber(){
+ let w=randomInt(1,8);
+ let d=randomInt(2,9);
+ let n=randomInt(1,d-1);
+ let s=simplify(n,d);
+ return {w,n:s.n,d:s.d};
 }
 
-function fractionResultHTML(n, d) {
+function newProblem(){
+ let a=generateNumber();
+ let b=generateNumber();
+ let op=Math.random()<0.5?"+":"−";
 
-    let f = simplify(n, d);
+ if(op==="−"){
+  let av=a.w+a.n/a.d;
+  let bv=b.w+b.n/b.d;
+  if(av<bv){
+   let temp=a;a=b;b=temp;
+  }
+ }
 
-    let sign = f.n < 0 ? "-" : "";
-    let a = Math.abs(f.n);
+ current={a,b,op};
 
-    if (a === 0) return "0";
+ document.getElementById("task").innerHTML=
+ mixedHTML(a.w,a.n,a.d)+" "+op+" "+
+ mixedHTML(b.w,b.n,b.d);
 
-    let whole = Math.floor(a / f.d);
-    let rest = a % f.d;
-
-    if (whole > 0 && rest === 0) {
-        return sign + whole;
-    }
-
-    if (whole > 0) {
-        return sign + whole + " " + fractionHTML(rest, f.d);
-    }
-
-    return sign + fractionHTML(a, f.d);
+ document.getElementById("whole").value="";
+ document.getElementById("num").value="";
+ document.getElementById("den").value="";
+ document.getElementById("feedback").innerHTML="";
+ document.getElementById("solution").classList.add("hidden");
 }
 
-// =====================================
-// СОСТОЯНИЕ ТРЕНАЖЁРА
-// =====================================
+function getAnswer(){
+ let a=current.a;
+ let b=current.b;
+ let op=current.op;
 
-let level = "easy";
+ let den=lcm(a.d,b.d);
+ let n1=a.n*(den/a.d);
+ let n2=b.n*(den/b.d);
 
-let current = null;
+ let w,n;
 
-let previousKey = "";
+ if(op==="+"){
+  w=a.w+b.w;
+  n=n1+n2;
+  w+=Math.floor(n/den);
+  n=n%den;
+ }else{
+  w=a.w-b.w;
+  if(n1<n2){
+   w--;
+   n1+=den;
+  }
+  n=n1-n2;
+ }
 
-let correct = 0;
-let wrong = 0;
-let skipped = 0;
+ if(n===0)return {w,n:0,d:1};
 
-let answered = false;
-let wrongCounted = false;
+ let s=simplify(n,den);
+ w+=Math.floor(s.n/s.d);
+ n=s.n%s.d;
 
-// =====================================
-// ГЕНЕРАЦИЯ СМЕШАННЫХ ЧИСЕЛ
-// =====================================
-
-function generateMixed() {
-
-    let whole, n, d;
-
-    d = randomInt(2, 12);
-
-    if (level === "easy") {
-
-        whole = randomInt(1, 5);
-        n = randomInt(1, d - 1);
-
-    } else if (level === "medium") {
-
-        whole = randomInt(1, 7);
-        n = randomInt(1, d - 1);
-
-    } else {
-
-        whole = randomInt(2, 8);
-        n = randomInt(1, d - 1);
-
-    }
-
-    return { whole, n, d };
+ return {w,n,d:s.d};
 }
 
-// =====================================
-// ПРЕОБРАЗОВАНИЕ СМЕШАННОГО ЧИСЛА
-// =====================================
+function checkAnswer(){
+ let w=parseInt(document.getElementById("whole").value);
+ let n=parseInt(document.getElementById("num").value);
+ let d=parseInt(document.getElementById("den").value);
 
-function toImproper(f) {
-    return {
-        n: f.whole * f.d + f.n,
-        d: f.d
-    };
+ if(isNaN(w)||isNaN(n)||isNaN(d)||d<=0||n<0||w<0){
+  document.getElementById("feedback").innerHTML=
+  "Заполни все три поля ответа.";
+  return;
+ }
+
+ let correct=getAnswer();
+ let userValue=w+n/d;
+ let correctValue=correct.w+correct.n/correct.d;
+
+ totalCount++;
+
+ if(Math.abs(userValue-correctValue)<0.000001){
+  correctCount++;
+  document.getElementById("feedback").innerHTML=
+  "✅ Правильно!";
+ }else{
+  document.getElementById("feedback").innerHTML=
+  "❌ Попробуй ещё раз.";
+ }
+
+ updateStats();
 }
 
-// =====================================
-// ГЕНЕРАЦИЯ ПРИМЕРОВ
-// =====================================
+function showSolution(){
+ let a=current.a;
+ let b=current.b;
+ let op=current.op;
+ let den=lcm(a.d,b.d);
+ let n1=a.n*(den/a.d);
+ let n2=b.n*(den/b.d);
 
-function generateProblem() {
+ let html="";
+ let w,n;
 
-    let attempts = 0;
+ if(op==="+"){
+  html+=`<h3>Решение: складываем отдельно целые и дробные части</h3>`;
 
-    let f1, f2, op;
+  html+=`<div class="step">
+  <b>Шаг 1.</b> Складываем целые части:<br>
+  ${a.w} + ${b.w} = ${a.w+b.w}
+  </div>`;
 
-    let resultN, resultD;
+  html+=`<div class="step">
+  <b>Шаг 2.</b> Приводим дробные части к общему знаменателю ${den}:<br>
+  ${fractionHTML(a.n,a.d)} =
+  ${fractionHTML(n1,den)}, 
+  ${fractionHTML(b.n,b.d)} =
+  ${fractionHTML(n2,den)}
+  </div>`;
 
-    let key;
+  html+=`<div class="step">
+  <b>Шаг 3.</b> Складываем дробные части:<br>
+  ${fractionHTML(n1,den)} + ${fractionHTML(n2,den)} =
+  ${fractionHTML(n1+n2,den)}
+  </div>`;
 
-    do {
+  w=a.w+b.w;
+  n=n1+n2;
 
-        attempts++;
+  if(n>=den){
+   let carry=Math.floor(n/den);
+   n=n%den;
+   w+=carry;
 
-        f1 = generateMixed();
-        f2 = generateMixed();
+   html+=`<div class="step">
+   <b>Шаг 4.</b> Выделяем целую часть из дробной суммы:<br>
+   ${carry} цел. и остаток ${fractionHTML(n,den)}.<br>
+   Добавляем ${carry} к целой части.
+   </div>`;
+  }else{
+   html+=`<div class="step">
+   <b>Шаг 4.</b> Дробная сумма меньше единицы,
+   поэтому целую часть не выделяем.
+   </div>`;
+  }
 
-        op = Math.random() < 0.5 ? "+" : "−";
+ }else{
+  html+=`<h3>Решение: вычитаем отдельно целые и дробные части</h3>`;
 
-        let p1 = toImproper(f1);
-        let p2 = toImproper(f2);
+  html+=`<div class="step">
+  <b>Шаг 1.</b> Приводим дробные части к общему знаменателю ${den}:<br>
+  ${fractionHTML(a.n,a.d)} =
+  ${fractionHTML(n1,den)}, 
+  ${fractionHTML(b.n,b.d)} =
+  ${fractionHTML(n2,den)}
+  </div>`;
 
-        // Исключаем отрицательные ответы.
+  w=a.w-b.w;
+  n=n1-n2;
 
-        let left = p1.n / p1.d;
-        let right = p2.n / p2.d;
+  if(n<0){
+   html+=`<div class="step">
+   <b>Шаг 2.</b> Дробная часть уменьшаемого меньше дробной части вычитаемого.<br>
+   Занимаем 1 у целой части. 
+   ${a.w} превращается в ${a.w-1},
+   а дробная часть получает ${den}/${den}.<br>
+   </div>`;
 
-        if (op === "−" && left < right) {
-            [f1, f2] = [f2, f1];
-        }
+   w--;
+   n+=den;
 
-        p1 = toImproper(f1);
-        p2 = toImproper(f2);
+   html+=`<div class="step">
+   <b>Шаг 3.</b> Вычитаем дробные части после займа:<br>
+   ${fractionHTML(n1+den,den)} −
+   ${fractionHTML(n2,den)} =
+   ${fractionHTML(n,den)}
+   </div>`;
 
-        // Сложный уровень: вычитание с заимствованием.
+   html+=`<div class="step">
+   <b>Шаг 4.</b> Вычитаем целые части с учётом займа:<br>
+   ${a.w-1} − ${b.w} = ${w}
+   </div>`;
 
-        if (level === "hard" && op === "−") {
+  }else{
+   html+=`<div class="step">
+   <b>Шаг 2.</b> Вычитаем дробные части:<br>
+   ${fractionHTML(n1,den)} −
+   ${fractionHTML(n2,den)} =
+   ${fractionHTML(n,den)}
+   </div>`;
 
-            if (f1.n >= f2.n) {
-                continue;
-            }
+   html+=`<div class="step">
+   <b>Шаг 3.</b> Вычитаем целые части:<br>
+   ${a.w} − ${b.w} = ${w}
+   </div>`;
+  }
+ }
 
-        }
+ if(n===0){
+  html+=`<div class="step">
+  <b>Последний шаг.</b> Дробная часть равна нулю.
+  Ответ: <b>${w}</b>.
+  </div>`;
+ }else{
+  let oldN=n;
+  let oldD=den;
+  let s=simplify(n,den);
 
-        let common = lcm(p1.d, p2.d);
+  if(s.n!==oldN||s.d!==oldD){
+   html+=`<div class="step">
+   <b>Сокращаем дробь:</b><br>
+   ${fractionHTML(oldN,oldD)} =
+   ${fractionHTML(s.n,s.d)}
+   </div>`;
+  }
 
-        if (op === "+") {
+  html+=`<div class="step">
+  <b>Ответ:</b>
+  ${mixedHTML(w,s.n,s.d)}
+  </div>`;
+ }
 
-            resultN = p1.n * (common / p1.d) +
-                      p2.n * (common / p2.d);
-
-        } else {
-
-            resultN = p1.n * (common / p1.d) -
-                      p2.n * (common / p2.d);
-
-        }
-
-        resultD = common;
-
-        let result = simplify(resultN, resultD);
-
-        resultN = result.n;
-        resultD = result.d;
-
-        key = `${f1.whole}_${f1.n}/${f1.d}${op}${f2.whole}_${f2.n}/${f2.d}`;
-
-        if (key === previousKey) {
-            continue;
-        }
-
-        break;
-
-    } while (attempts < 500);
-
-    previousKey = key;
-
-    return {
-        f1,
-        f2,
-        op,
-        resultN,
-        resultD,
-        key
-    };
+ document.getElementById("solution").innerHTML=html;
+ document.getElementById("solution").classList.remove("hidden");
 }
 
-// =====================================
-// ОТОБРАЖЕНИЕ ПРИМЕРА
-// =====================================
-
-function showProblem() {
-
-    current = generateProblem();
-
-    answered = false;
-    wrongCounted = false;
-
-    document.getElementById("problem").innerHTML = `
-        ${mixedHTML(current.f1.whole, current.f1.n, current.f1.d)}
-        <span class="operator">${current.op}</span>
-        ${mixedHTML(current.f2.whole, current.f2.n, current.f2.d)}
-        <span>=</span>
-        <span>?</span>
-    `;
-
-    document.getElementById("answer").value = "";
-
-    document.getElementById("feedback").textContent = "";
-    document.getElementById("feedback").className = "feedback";
-
-    document.getElementById("solution").style.display = "none";
-    document.getElementById("solution").innerHTML = "";
-
-    document.getElementById("answer").focus();
+function updateStats(){
+ document.getElementById("stats").innerHTML=
+ `Решено: ${totalCount} | Правильно: ${correctCount}`;
 }
 
-// =====================================
-// ПРОВЕРКА ОТВЕТА
-// =====================================
-
-function parseAnswer(value) {
-
-    value = value.trim();
-
-    if (!value) return null;
-
-    // Смешанное число: 2 1/3 или -2 1/3.
-
-    let mixed = value.match(/^(-?)(\d+)\s+(\d+)\/(\d+)$/);
-
-    if (mixed) {
-
-        let sign = mixed[1] === "-" ? -1 : 1;
-
-        let whole = Number(mixed[2]);
-        let num = Number(mixed[3]);
-        let den = Number(mixed[4]);
-
-        if (den === 0 || num >= den) return null;
-
-        return simplify(
-            sign * (whole * den + num),
-            den
-        );
-    }
-
-    // Обыкновенная дробь.
-
-    let fraction = value.match(/^(-?\d+)\s*\/\s*(\d+)$/);
-
-    if (fraction) {
-
-        let n = Number(fraction[1]);
-        let d = Number(fraction[2]);
-
-        if (d === 0) return null;
-
-        return simplify(n, d);
-    }
-
-    // Целое число.
-
-    let integer = value.match(/^-?\d+$/);
-
-    if (integer) {
-        return {
-            n: Number(value),
-            d: 1
-        };
-    }
-
-    return null;
+function resetStats(){
+ correctCount=0;
+ totalCount=0;
+ updateStats();
 }
 
-function checkAnswer() {
-
-    if (answered) return;
-
-    let input = document.getElementById("answer").value;
-
-    let user = parseAnswer(input);
-
-    let feedback = document.getElementById("feedback");
-
-    if (!user) {
-
-        feedback.textContent = "Введи ответ в формате 3 1/4, 5/6 или 2";
-        feedback.className = "feedback incorrect";
-
-        return;
-    }
-
-    let right = simplify(
-        current.resultN,
-        current.resultD
-    );
-
-    if (
-        user.n === right.n &&
-        user.d === right.d
-    ) {
-
-        correct++;
-
-        answered = true;
-
-        feedback.textContent = "✓ Верно! Отличная работа!";
-        feedback.className = "feedback correct";
-
-        updateStats();
-
-    } else {
-
-        if (!wrongCounted) {
-            wrong++;
-            wrongCounted = true;
-            updateStats();
-        }
-
-        feedback.textContent = "Неверно, попробуй ещё!";
-        feedback.className = "feedback incorrect";
-    }
-}
-
-// =====================================
-// ПОШАГОВОЕ РЕШЕНИЕ
-// =====================================
-
-function showSolution() {
-
-    let f1 = current.f1;
-    let f2 = current.f2;
-    let op = current.op;
-
-    let p1 = toImproper(f1);
-    let p2 = toImproper(f2);
-
-    let common = lcm(p1.d, p2.d);
-
-    let factor1 = common / p1.d;
-    let factor2 = common / p2.d;
-
-    let n1 = p1.n * factor1;
-    let n2 = p2.n * factor2;
-
-    let numerator = op === "+"
-        ? n1 + n2
-        : n1 - n2;
-
-    let denominator = common;
-
-    let result = simplify(numerator, denominator);
-
-    let solution = document.getElementById("solution");
-
-    let borrowing = "";
-
-    // Пошаговый разбор заимствования.
-
-    if (op === "−") {
-
-        let firstFraction = f1.n / f1.d;
-        let secondFraction = f2.n / f2.d;
-
-        if (firstFraction < secondFraction) {
-
-            borrowing = `
-                <div class="solution-step">
-                    <strong>Дополнительно: заимствование.</strong>
-
-                    <p>
-                        Дробная часть первого числа меньше дробной части второго.
-                        Поэтому уменьшаем целую часть на 1
-                        и прибавляем к дробной части единицу,
-                        записанную в виде дроби с нужным знаменателем.
-                    </p>
-                </div>
-            `;
-        }
-    }
-
-    solution.innerHTML = `
-
-        <h3>Разбор решения</h3>
-
-        <div class="solution-step">
-            <strong>Шаг 1. Преобразуем смешанные числа в неправильные дроби.</strong>
-
-            <div class="math-line">
-                ${mixedHTML(f1.whole, f1.n, f1.d)}
-                =
-                ${fractionHTML(f1.whole + " × " + f1.d + " + " + f1.n, f1.d)}
-                =
-                ${fractionHTML(p1.n, p1.d)}
-            </div>
-
-            <div class="math-line">
-                ${mixedHTML(f2.whole, f2.n, f2.d)}
-                =
-                ${fractionHTML(f2.whole + " × " + f2.d + " + " + f2.n, f2.d)}
-                =
-                ${fractionHTML(p2.n, p2.d)}
-            </div>
-        </div>
-
-        <div class="solution-step">
-            <strong>Шаг 2. Найдём общий знаменатель.</strong>
-
-            <p>
-                НОК(${p1.d}; ${p2.d}) = ${common}.
-            </p>
-        </div>
-
-        <div class="solution-step">
-            <strong>Шаг 3. Приведём дроби к общему знаменателю.</strong>
-
-            <p>
-                Первую дробь умножаем на
-                ${factor1}/${factor1}.
-            </p>
-
-            <div class="math-line">
-                ${fractionHTML(p1.n, p1.d)}
-                =
-                ${fractionHTML(p1.n + " × " + factor1, p1.d + " × " + factor1)}
-                =
-                ${fractionHTML(n1, common)}
-            </div>
-
-            <p>
-                Вторую дробь умножаем на
-                ${factor2}/${factor2}.
-            </p>
-
-            <div class="math-line">
-                ${fractionHTML(p2.n, p2.d)}
-                =
-                ${fractionHTML(p2.n + " × " + factor2, p2.d + " × " + factor2)}
-                =
-                ${fractionHTML(n2, common)}
-            </div>
-        </div>
-
-        ${borrowing}
-
-        <div class="solution-step">
-            <strong>Шаг 4. Выполним действие.</strong>
-
-            <div class="math-line">
-                ${fractionHTML(n1, common)}
-                <span>${op}</span>
-                ${fractionHTML(n2, common)}
-                =
-                ${fractionHTML(n1 + " " + op + " " + n2, common)}
-            </div>
-        </div>
-
-        <div class="solution-step">
-            <strong>Шаг 5. Сократим дробь.</strong>
-
-            <p>
-                НОД(${Math.abs(numerator)}; ${denominator}) =
-                ${gcd(numerator, denominator)}.
-            </p>
-
-            <div class="math-line">
-                ${fractionHTML(numerator, denominator)}
-                =
-                ${fractionHTML(numerator + " : " + gcd(numerator, denominator), denominator + " : " + gcd(numerator, denominator))}
-                =
-                ${fractionHTML(result.n, result.d)}
-            </div>
-        </div>
-
-        <div class="solution-step">
-            <strong>Шаг 6. Выделим целую часть.</strong>
-
-            <div class="math-line">
-                ${fractionResultHTML(result.n, result.d)}
-            </div>
-        </div>
-
-        <div class="solution-step">
-            <strong>Ответ:</strong>
-
-            <span style="color:var(--green);font-size:23px;font-weight:bold;">
-                ${formatFraction(result.n, result.d)}
-            </span>
-        </div>
-    `;
-
-    solution.style.display = "block";
-}
-
-// =====================================
-// СТАТИСТИКА
-// =====================================
-
-function updateStats() {
-
-    let total = correct + wrong + skipped;
-
-    let percent = total > 0
-        ? Math.round(correct / total * 100)
-        : 0;
-
-    document.getElementById("correct").textContent = correct;
-    document.getElementById("wrong").textContent = wrong;
-    document.getElementById("skipped").textContent = skipped;
-    document.getElementById("percent").textContent = percent + "%";
-
-    document.getElementById("progress").style.width = percent + "%";
-}
-
-// =====================================
-// СЛЕДУЮЩИЙ ПРИМЕР
-// =====================================
-
-function nextProblem() {
-
-    if (!answered) {
-        skipped++;
-        updateStats();
-    }
-
-    showProblem();
-}
-
-// =====================================
-// СБРОС СТАТИСТИКИ
-// =====================================
-
-function resetStats() {
-
-    correct = 0;
-    wrong = 0;
-    skipped = 0;
-
-    updateStats();
-}
-
-// =====================================
-// ПЕРЕКЛЮЧЕНИЕ УРОВНЕЙ
-// =====================================
-
-document.querySelectorAll(".level").forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        document.querySelectorAll(".level").forEach(item => {
-            item.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
-        level = this.dataset.level;
-
-        previousKey = "";
-
-        showProblem();
-    });
-
-});
-
-// =====================================
-// ОБРАБОЧИКИ КНОПОК
-// =====================================
-
-document.getElementById("checkBtn")
-    .addEventListener("click", checkAnswer);
-
-document.getElementById("nextBtn")
-    .addEventListener("click", nextProblem);
-
-document.getElementById("solutionBtn")
-    .addEventListener("click", showSolution);
-
-document.getElementById("resetBtn")
-    .addEventListener("click", resetStats);
-
-// Проверка нажатием Enter.
-
-document.getElementById("answer")
-    .addEventListener("keydown", function(event) {
-
-        if (event.key === "Enter") {
-            checkAnswer();
-        }
-
-    });
-
-// =====================================
-// ЗАПУСК ТРЕНАЖЁРА
-// =====================================
-
+newProblem();
 updateStats();
-showProblem();
-
 </script>
-
 </body>
 </html>
